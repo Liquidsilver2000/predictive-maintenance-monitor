@@ -1,0 +1,36 @@
+# Environments and local secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Notebook execution artifacts
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Generated data and model artifacts
+data/generated/
+*.parquet
+*.pkl
+*.joblib
+models/
+
+# Application and test artifacts
+.streamlit/secrets.toml
+playwright-report/
+test-results/
+.pyplaywright/
+.DS_Store
+Thumbs.db
