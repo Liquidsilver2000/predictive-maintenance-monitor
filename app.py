@@ -316,7 +316,7 @@ hr { border-color: var(--line); }
         st.slider("Model A alert threshold", 0.05, 0.95, step=0.05, key="threshold_a")
         st.slider("Model B alert threshold", 0.05, 0.95, step=0.05, key="threshold_b")
         st.multiselect("Risk bands shown", ["Low", "Medium", "High"], key="risk_bands")
-        st.button("Reset to default scenario", on_click=reset_defaults, use_container_width=True)
+        st.button("Reset to default scenario", on_click=reset_defaults, width="stretch")
         st.markdown("---")
         st.markdown("**Decision definitions**")
         st.caption(
@@ -361,7 +361,7 @@ hr { border-color: var(--line); }
             data=settings_to_json(settings),
             file_name="predictive_maintenance_settings.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
 
     st.markdown("""<style>
@@ -449,7 +449,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
         else:
             st.plotly_chart(
                 risk_grid_figure(visible_latest, selected_atm, threshold_a),
-                use_container_width=True,
+                width="stretch",
                 key="fleet_risk_grid",
                 on_select="rerun",
                 selection_mode=["box", "lasso"],
@@ -463,7 +463,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                 visible_latest[
                     ["atm_id", "date", "risk_probability", "risk_band", "alert_a", "alert_b"]
                 ].sort_values("risk_probability", ascending=False),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
                 column_config={
                     "risk_probability": st.column_config.ProgressColumn(
@@ -501,12 +501,12 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                 ]
             ],
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
 
     st.plotly_chart(
         sensor_trace_figure(telemetry, scored, selected_atm, threshold_a),
-        use_container_width=True,
+        width="stretch",
         config={"displaylogo": False, "displayModeBar": True},
     )
     st.caption(
@@ -531,7 +531,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
         )
         st.dataframe(
             telemetry.head(14),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={"date": st.column_config.DateColumn("Date", format="YYYY-MM-DD")},
         )
@@ -560,8 +560,8 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
             }
         )
         input_left, input_right = st.columns([1, 1.7])
-        input_left.dataframe(quality, hide_index=True, use_container_width=True)
-        input_right.plotly_chart(distribution_figure(telemetry), use_container_width=True)
+        input_left.dataframe(quality, hide_index=True, width="stretch")
+        input_right.plotly_chart(distribution_figure(telemetry), width="stretch")
         st.info(
             "Quality assumption: missing sensor measurements remain missing during feature construction and are median-imputed inside the training pipeline. No failure or service values are imputed."
         )
@@ -591,8 +591,8 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                 ],
             }
         )
-        st.dataframe(prep_summary, hide_index=True, use_container_width=True)
-        st.dataframe(features.head(12), use_container_width=True, hide_index=True)
+        st.dataframe(prep_summary, hide_index=True, width="stretch")
+        st.dataframe(features.head(12), width="stretch", hide_index=True)
         with st.expander(f"Selected transformation · {selected_atm}"):
             st.dataframe(
                 features[features["atm_id"] == selected_atm].tail(10)[
@@ -607,7 +607,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                         "window_observations",
                     ]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         st.info(
@@ -622,7 +622,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
         analysis_left, analysis_right = st.columns([1.3, 1])
         analysis_left.dataframe(
             model_coefficients(model).head(14),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={
                 "standardized_coefficient": st.column_config.NumberColumn(format="%.4f")
@@ -641,7 +641,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
             .reset_index(name="Training imputation median")
         )
         with st.expander("Actual fitted imputation values"):
-            st.dataframe(medians, use_container_width=True, hide_index=True)
+            st.dataframe(medians, width="stretch", hide_index=True)
 
     with tabs[3]:
         st.markdown("### Evaluation · identical test conditions for every rule")
@@ -650,7 +650,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
         )
         st.dataframe(
             _display_metrics(metrics),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={
                 "Event recall": st.column_config.NumberColumn(format="percent"),
@@ -659,7 +659,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                 "False alarms /100 days": st.column_config.NumberColumn(format="%.2f"),
             },
         )
-        st.plotly_chart(comparison_figure(metrics), use_container_width=True)
+        st.plotly_chart(comparison_figure(metrics), width="stretch")
         st.markdown("#### Filtered test predictions")
         export_atms = st.multiselect(
             "Optional ATM filter for table and CSV",
@@ -691,7 +691,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                         "error_count_7d_sum",
                     ]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         st.download_button(
@@ -719,10 +719,10 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                 + "; ".join(changed["Setting"].tolist())
                 + ". All other default settings remain unchanged."
             )
-        st.dataframe(changes, use_container_width=True, hide_index=True)
+        st.dataframe(changes, width="stretch", hide_index=True)
         st.dataframe(
             _display_metrics(metrics.iloc[:2]),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={"Event recall": st.column_config.NumberColumn(format="percent")},
         )
@@ -754,7 +754,7 @@ to connect its risk to temperature, vibration, errors and maintenance resets.
                         "failure",
                     ]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         else:
